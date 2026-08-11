@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ZAIKA - A premium Indian dining experience.">
+    <title>ZAIKA | The Art of Indian Dining</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --black: #090909;
+            --dark: #10100f;
+            --dark-2: #161513;
+            --gold: #c9a24d;
+            --gold-light: #e0c477;
+            --cream: #f3ead8;
+            --muted: #aaa39a;
+            --line: rgba(201, 162, 77, 0.22);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--cream);
+            font-family: "Inter", sans-serif;
+            line-height: 1.7;
+        }
+
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        .container {
+            width: min(1180px, 90%);
+            margin: auto;
+        }
+
+        .gold {
+            color: var(--gold-light);
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(9, 9, 9, 0.82);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(201, 162, 77, 0.12);
+        }
+
+        nav {
+            height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 36px;
+            font-weight: 600;
+            letter-spacing: 6px;
+            color: var(--gold-light);
+        }
+
+        .logo-sub {
+            display: block;
+            font-family: "Inter", sans-serif;
+            font-size: 7px;
+            letter-spacing: 3px;
+            color: #a99e8c;
+            text-align: center;
+            margin-top: -8px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #cfc8bd;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-light);
+        }
+
+        .nav-reserve {
+            border: 1px solid var(--gold);
+            padding: 10px 18px;
+            color: var(--gold-light) !important;
+        }
+
+        .nav-reserve:hover {
+            background: var(--gold);
+            color: var(--black) !important;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--gold-light);
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background:
+                linear-gradient(90deg, rgba(7, 7, 7, 0.98) 0%, rgba(7, 7, 7, 0.82) 42%, rgba(7, 7, 7, 0.48) 100%),
+                linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.8)),
+                url("https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=2000&q=85") center/cover;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 80% 50%, rgba(201,162,77,.14), transparent 35%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 720px;
+            padding-top: 80px;
+        }
+
+        .eyebrow {
+            color: var(--gold-light);
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: clamp(70px, 10vw, 125px);
+            line-height: .78;
+            font-weight: 500;
+            letter-spacing: -2px;
+            margin-bottom: 32px;
+        }
+
+        .hero h1 span {
+            display: block;
+            color: var(--gold-light);
+            font-style: italic;
+        }
+
+        .hero-description {
+            max-width: 570px;
+            color: #c3bdb3;
+            font-size: 15px;
+            font-weight: 300;
+            margin-bottom: 35px;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 160px;
+            padding: 14px 24px;
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            background: transparent;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 10px;
+            cursor: pointer;
+            transition: .35s;
+        }
+
+        .btn:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .btn-filled {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .btn-filled:hover {
+            background: var(--gold-light);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 5%;
+            z-index: 2;
+            color: #81796c;
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            writing-mode: vertical-rl;
+        }
+
+        section {
+            padding: 110px 0;
+            position: relative;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 65px;
+        }
+
+        .section-heading .eyebrow {
+            margin-bottom: 8px;
+        }
+
+        .section-heading h2 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: clamp(48px, 6vw, 72px);
+            line-height: 1;
+            font-weight: 500;
+        }
+
+        .section-heading p {
+            max-width: 550px;
+            margin: 18px auto 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .intro {
+            background: var(--dark);
+            overflow: hidden;
+        }
+
+        .intro::before {
+            content: "Z";
+            position: absolute;
+            right: -20px;
+            top: -90px;
+            font-family: "Cormorant Garamond", serif;
+            font-size: 400px;
+            color: rgba(201,162,77,.025);
+            pointer-events: none;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .intro-image {
+            height: 540px;
+            background:
+                linear-gradient(rgba(0,0,0,.1), rgba(0,0,0,.35)),
+                url("https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1000&q=85") center/cover;
+            position: relative;
+        }
+
+        .intro-image::after {
+            content: "";
+            position: absolute;
+            inset: 18px;
+            border: 1px solid rgba(224,196,119,.5);
+        }
+
+        .intro-copy .eyebrow {
+            margin-bottom: 10px;
+        }
+
+        .intro-copy h2 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 58px;
+            line-height: .95;
+            font-weight: 500;
+            margin-bottom: 28px;
+        }
+
+        .intro-copy p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .signature {
+            margin-top: 28px;
+            font-family: "Cormorant Garamond", serif;
+            font-size: 25px;
+            font-style: italic;
+            color: var(--gold-light);
+        }
+
+        .menu-section {
+            background: #0b0b0b;
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 55px;
+        }
+
+        .tab {
+            border: 1px solid #302e2a;
+            background: transparent;
+            color: #8f8a82;
+            padding: 11px 22px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1.3px;
+            font-size: 10px;
+            transition: .3s;
+        }
+
+        .tab:hover,
+        .tab.active {
+            border-color: var(--gold);
+            color: var(--gold-light);
+            background: rgba(201,162,77,.05);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            column-gap: 75px;
+        }
+
+        .menu-item {
+            padding: 26px 0;
+            border-bottom: 1px solid #262522;
+            animation: fadeIn .35s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .menu-top {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .menu-item h3 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .price {
+            color: var(--gold-light);
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .menu-item p {
+            color: #77736d;
+            font-size: 12px;
+            max-width: 470px;
+            margin-top: 4px;
+        }
+
+        .special {
+            color: var(--gold-light);
+            font-size: 8px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid var(--gold);
+            padding: 3px 6px;
+            margin-left: 8px;
+        }
+
+        .reservation {
+            background:
+                linear-gradient(rgba(10,10,9,.92), rgba(10,10,9,.96)),
+                url("https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1800&q=80") center/cover fixed;
+        }
+
+        .reservation-box {
+            width: min(850px, 100%);
+            margin: auto;
+            padding: 50px;
+            border: 1px solid var(--line);
+            background: rgba(10,10,9,.78);
+            backdrop-filter: blur(10px);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            color: #938c82;
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            border: 1px solid #302e2a;
+            outline: none;
+            background: #0b0b0b;
+            color: var(--cream);
+            padding: 14px;
+            font-size: 12px;
+            transition: .3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--gold);
+        }
+
+        textarea {
+            min-height: 105px;
+            resize: vertical;
+        }
+
+        .reservation-box .btn {
+            margin-top: 28px;
+        }
+
+        .form-message {
+            display: none;
+            color: var(--gold-light);
+            font-size: 12px;
+            margin-top: 20px;
+        }
+
+        .events {
+            background: var(--dark);
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .event-card {
+            min-height: 310px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            border: 1px solid #282622;
+            background:
+                linear-gradient(transparent, rgba(0,0,0,.95)),
+                url("https://images.unsplash.com/photo-1519671282420-ec018a77e7e2?auto=format&fit=crop&w=800&q=80") center/cover;
+            transition: .4s;
+        }
+
+        .event-card:nth-child(2) {
+            background:
+                linear-gradient(transparent, rgba(0,0,0,.95)),
+                url("https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80") center/cover;
+        }
+
+        .event-card:nth-child(3) {
+            background:
+                linear-gradient(transparent, rgba(0,0,0,.95)),
+                url("https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=800&q=80") center/cover;
+        }
+
+        .event-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+        }
+
+        .event-date {
+            color: var(--gold-light);
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .event-card h3 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 34px;
+            line-height: 1;
+            margin: 12px 0;
+        }
+
+        .event-card p {
+            color: #b1aaa0;
+            font-size: 12px;
+        }
+
+        .experience {
+            background: #0b0b0b;
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: #292722;
+            border: 1px solid #292722;
+        }
+
+        .experience-card {
+            background: #0b0b0b;
+            padding: 50px 30px;
+            text-align: center;
+        }
+
+        .experience-icon {
+            color: var(--gold-light);
+            font-family: "Cormorant Garamond", serif;
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .experience-card h3 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 28px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .experience-card p {
+            color: #77736d;
+            font-size: 12px;
+        }
+
+        .contact {
+            background: var(--dark);
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .contact-item {
+            padding: 25px;
+            border-top: 1px solid #302e2a;
+        }
+
+        .contact-item h3 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 28px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .contact-item p {
+            color: #817c74;
+            font-size: 12px;
+        }
+
+        footer {
+            padding: 45px 0;
+            background: #070707;
+            border-top: 1px solid #211f1b;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 38px;
+            color: var(--gold-light);
+            letter-spacing: 5px;
+        }
+
+        footer p {
+            color: #625f59;
+            font-size: 10px;
+            margin-top: 8px;
+        }
+
+        .copyright {
+            margin-top: 25px;
+            color: #484641;
+            font-size: 9px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 900px) {
+            .nav-links {
+                position: fixed;
+                top: 82px;
+                left: 0;
+                width: 100%;
+                height: calc(100vh - 82px);
+                flex-direction: column;
+                justify-content: center;
+                background: rgba(9,9,9,.98);
+                transform: translateX(100%);
+                transition: .4s;
+            }
+
+            .nav-links.open {
+                transform: translateX(0);
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .intro-grid,
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .intro-image {
+                height: 450px;
+            }
+
+            .events-grid,
+            .experience-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .event-card {
+                min-height: 350px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            section {
+                padding: 80px 0;
+            }
+
+            .hero {
+                background:
+                    linear-gradient(rgba(7,7,7,.7), rgba(7,7,7,.9)),
+                    url("https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1200&q=80") center/cover;
+            }
+
+            .hero h1 {
+                font-size: 72px;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero-actions .btn {
+                width: 190px;
+            }
+
+            .intro-image {
+                height: 360px;
+            }
+
+            .intro-copy h2 {
+                font-size: 48px;
+            }
+
+            .reservation-box {
+                padding: 28px 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .menu-top {
+                align-items: flex-start;
+            }
+
+            .menu-item h3 {
+                font-size: 24px;
+            }
+
+            .scroll-indicator {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <a href="#home">
+                <div class="logo">ZAIKA</div>
+                <span class="logo-sub">THE ART OF INDIAN DINING</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#reservation">Reservations</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#about">Our Story</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#reservation" class="nav-reserve">Reserve</a></li>
+            </ul>
+
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="eyebrow">Modern Indian Cuisine · New Delhi</div>
+
+                <h1>
+                    A Taste
+                    <span>of India.</span>
+                </h1>
+
+                <p class="hero-description">
+                    An intimate celebration of India's rich culinary heritage,
+                    reimagined through contemporary flavours, refined technique
+                    and timeless hospitality.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#reservation" class="btn btn-filled">Reserve a Table</a>
+                    <a href="#menu" class="btn">Explore Menu</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">Scroll to discover</div>
+    </section>
+
+    <section class="intro" id="about">
+        <div class="container">
+            <div class="intro-grid">
+
+                <div class="intro-image"></div>
+
+                <div class="intro-copy">
+                    <div class="eyebrow">Our Philosophy</div>
+
+                    <h2>
+                        Tradition,
+                        <span class="gold">reimagined.</span>
+                    </h2>
+
+                    <p>
+                        At ZAIKA, we believe Indian cuisine is more than food.
+                        It is memory, culture, celebration and craft.
+                    </p>
+
+                    <p>
+                        Our chefs take inspiration from India's diverse regions,
+                        traditional cooking techniques and heirloom recipes,
+                        bringing them together with a contemporary approach.
+                    </p>
+
+                    <p>
+                        Every ingredient is carefully selected. Every plate is
+                        thoughtfully composed. Every visit is designed to become
+                        a memory.
+                    </p>
+
+                    <div class="signature">— The ZAIKA Kitchen</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+        <div class="container">
+
+            <div class="section-heading">
+                <div class="eyebrow">From Our Kitchen</div>
+                <h2>The <span class="gold">Menu</span></h2>
+                <p>
+                    A curated selection inspired by the flavours and traditions
+                    of the Indian subcontinent.
+                </p>
+            </div>
+
+            <div class="menu-tabs">
+                <button class="tab active" data-category="all">All</button>
+                <button class="tab" data-category="starter">Starters</button>
+                <button class="tab" data-category="main">Mains</button>
+                <button class="tab" data-category="breads">Breads</button>
+                <button class="tab" data-category="dessert">Desserts</button>
+            </div>
+
+            <div class="menu-grid">
+
+                <div class="menu-item" data-category="starter">
+                    <div class="menu-top">
+                        <h3>Smoked Paneer Tikka</h3>
+                        <span class="price">₹695</span>
+                    </div>
+                    <p>
+                        Charred cottage cheese, saffron marinade, smoked yoghurt
+                        and mint chutney.
+                    </p>
+                </div>
+
+                <div class="menu-item" data-category="starter">
+                    <div class="menu-top">
+                        <h3>Galouti Kebab</h3>
+                        <span class="price">₹895</span>
+                    </div>
+                    <p>
+                        Silken minced lamb kebab, aromatic spices and saffron
+                        roomali.
+                    </p>
+                </div>
+
+                <div class="menu-item" data-category="starter">
+                    <div class="menu-top">
+                        <h3>Tandoori Prawns</h3>
+                        <span class="price">₹1,095</span>
+                    </div>
+                    <p>
+                        Tiger prawns, Kashmiri chilli, garlic and charred lemon.
+                    </p>
+                </div>
+
+                <div class="menu-item" data-category="starter">
+                    <div class="menu-top">
+                        <h3>Amritsari Fish</h3>
+                        <span class="price">₹795</span>
+                    </div>
+                    <p>
+                        Crisp fried fish, ajwain, gram flour and coriander.
+                    </p>
+                </div>
+
+                <div class="menu-item" data-category="main">
+                    <div class="menu-top">
+                        <h3>Dal ZAIKA <span class="special">Signature</span></h3>
+                        <span class="price">₹595</span>
+                    </div>
+                    <p>
+                        Slow-cooked black lentils, smoked butter and cream.
+                    </p>
+                </div>
+
+                <div class="menu-item" data-category="main">
+                    <div class="menu-top">
+                        <h3>Raan-e-ZAIKA</h3>
+                        <span class="price">₹1,895</span>
+                    </div>
+                    <p>
+                        Slow-roasted lamb, royal spices, saffron and mint.
+                    </p>
+                </div>
+
+                <div class="menu-item" data-category="main">
+                    <div class="menu-top">
+                        <h3>Awadhi Dum Biryani</h3>
+                        <span class="price">₹995</span>
+                    </div>
+                    <p>
+                        Fragrant basmati rice, tender meat, saffron and whole spices.
+                    </p>
+                </div>
+
+                <div class="menu-item" data-category="main">
+                    <div class="menu-top">
+                        <h3>Paneer Khurchan</h3>
+                        <span class="price">₹795</span>
+                    </div>
+                    <p>
+                        Charred paneer, peppers, tomato reduction and aromatic spices.
+                    </p>
+                </div>
+
+                <div class="menu-item" data-category="breads">
+                    <div class="menu-top">
+                        <h3>Truffle Naan</h3>
+                        <span class="price">₹395</span>
+                    </div>
+                    <p>
+                        Hand-stretched naan finished with truffle butter.
+                    </p>
+                </div>
+
+                <div class="menu-item" data-category="breads">
+                    <div class="menu-top">
+                        <h3>Roomali Roti</h3>
+                        <span class="price">₹195</span>
+                    </div>
+                    <p>
+                        Delicate handkerchief bread cooked over a traditional tawa.
+                    </p>
+                </div>
+
+                <div class="menu-item" data-category="dessert">
+                    <div class="menu-top">
+                        <h3>Saffron Tres Leches</h3>
+                        <span class="price">₹495</span>
+                    </div>
+                    <p>
+                        Saffron milk cake, pistachio and rose.
+                    </p>
+                </div>
+
+                <div class="menu-item" data-category="dessert">
+                    <div class="menu-top">
+                        <h3>Gulab Jamun Royale</h3>
+                        <span class="price">₹425</span>
+                    </div>
+                    <p>
+                        Warm gulab jamun, vanilla bean ice cream and pistachio.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="reservation" id="reservation">
+        <div class="container">
+
+            <div class="section-heading">
+                <div class="eyebrow">Your Table Awaits</div>
+                <h2>Make a <span class="gold">Reservation</span></h2>
+                <p>
+                    Join us for an evening of exceptional food and warm Indian hospitality.
+                </p>
+            </div>
+
+            <div class="reservation-box">
+
+                <form id="reservationForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input id="name" type="text" placeholder="Your name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input id="phone" type="tel" placeholder="+91" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input id="email" type="email" placeholder="Your email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="guests">Guests</label>
+                            <select id="guests" required>
+                                <option value="">Select guests</option>
+                                <option>1 Guest</option>
+                                <option>2 Guests</option>
+                                <option>3 Guests</option>
+                                <option>4 Guests</option>
+                                <option>5 Guests</option>
+                                <option>6 Guests</option>
+                                <option>7+ Guests</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="date">Date</label>
+                            <input id="date" type="date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="time">Time</label>
+                            <select id="time" required>
+                                <option value="">Select time</option>
+                                <option>6:00 PM</option>
+                                <option>6:30 PM</option>
+                                <option>7:00 PM</option>
+                                <option>7:30 PM</option>
+                                <option>8:00 PM</option>
+                                <option>8:30 PM</option>
+                                <option>9:00 PM</option>
+                                <option>9:30 PM</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="occasion">Special Occasion</label>
+                            <select id="occasion">
+                                <option>Regular Dining</option>
+                                <option>Birthday</option>
+                                <option>Anniversary</option>
+                                <option>Business Dinner</option>
+                                <option>Private Celebration</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="requests">Special Requests</label>
+                            <textarea id="requests" placeholder="Tell us about any special requests..."></textarea>
+                        </div>
+
+                    </div>
+
+                    <button class="btn btn-filled" type="submit">
+                        Request Reservation
+                    </button>
+
+                    <div class="form-message" id="formMessage">
+                        Thank you. Your reservation request has been received.
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="events" id="events">
+        <div class="container">
+
+            <div class="section-heading">
+                <div class="eyebrow">At ZAIKA</div>
+                <h2>Special <span class="gold">Evenings</span></h2>
+                <p>
+                    Experiences created around food, culture, music and celebration.
+                </p>
+            </div>
+
+            <div class="events-grid">
+
+                <article class="event-card">
+                    <div class="event-date">18 August · 7:30 PM</div>
+                    <h3>Mehfil-e-ZAIKA</h3>
+                    <p>
+                        An intimate evening of classical music, poetry and
+                        contemporary Indian cuisine.
+                    </p>
+                </article>
+
+                <article class="event-card">
+                    <div class="event-date">24 August · 8:00 PM</div>
+                    <h3>Chef's Table</h3>
+                    <p>
+                        A specially curated seven-course journey through India's
+                        regional flavours.
+                    </p>
+                </article>
+
+                <article class="event-card">
+                    <div class="event-date">31 August · 7:00 PM</div>
+                    <h3>Royal Supper</h3>
+                    <p>
+                        Discover the culinary traditions of India's royal kitchens
+                        through an exclusive tasting menu.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="experience">
+        <div class="container">
+
+            <div class="section-heading">
+                <div class="eyebrow">The ZAIKA Experience</div>
+                <h2>More Than <span class="gold">Dinner</span></h2>
+            </div>
+
+            <div class="experience-grid">
+
+                <div class="experience-card">
+                    <div class="experience-icon">01</div>
+                    <h3>Authentic Flavours</h3>
+                    <p>
+                        Regional ingredients and traditional techniques brought
+                        together with a modern touch.
+                    </p>
+                </div>
+
+                <div class="experience-card">
+                    <div class="experience-icon">02</div>
+                    <h3>Warm Hospitality</h3>
+                    <p>
+                        Thoughtful service designed to make every guest feel
+                        genuinely welcomed.
+                    </p>
+                </div>
+
+                <div class="experience-card">
+                    <div class="experience-icon">03</div>
+                    <h3>Elegant Ambience</h3>
+                    <p>
+                        A sophisticated setting where heritage meets contemporary
+                        Indian design.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+
+            <div class="section-heading">
+                <div class="eyebrow">Visit ZAIKA</div>
+                <h2>We Look <span class="gold">Forward</span> to You</h2>
+            </div>
+
+            <div class="contact-grid">
+
+                <div class="contact-item">
+                    <h3>Find Us</h3>
+                    <p>
+                        21 Vasant Vihar<br>
+                        Chhapra, India
+                    </p>
+                </div>
+
+                <div class="contact-item">
+                    <h3>Opening Hours</h3>
+                    <p>
+                        Tuesday – Sunday<br>
+                        6:00 PM – 11:30 PM
+                    </p>
+                </div>
+
+                <div class="contact-item">
+                    <h3>Get in Touch</h3>
+                    <p>
+                        +91 9988765432<br>
+                        reservations@zaika.in
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-logo">ZAIKA</div>
+        <p>THE ART OF INDIAN DINING</p>
+        <div class="copyright">
+            © 2026 ZAIKA. All Rights Reserved.
+        </div>
+    </div>
+</footer>
+
+<script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("open");
+        document.body.classList.toggle("menu-open");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+        link.addEventListener("click", () => {
+            navLinks.classList.remove("open");
+            document.body.classList.remove("menu-open");
+        });
+    });
+
+    const tabs = document.querySelectorAll(".tab");
+    const menuItems = document.querySelectorAll(".menu-item");
+
+    tabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+
+            tabs.forEach(item => item.classList.remove("active"));
+            tab.classList.add("active");
+
+            const category = tab.dataset.category;
+
+            menuItems.forEach(item => {
+                if (
+                    category === "all" ||
+                    item.dataset.category === category
+                ) {
+                    item.style.display = "block";
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        });
+    });
+
+    const reservationForm = document.getElementById("reservationForm");
+    const formMessage = document.getElementById("formMessage");
+    const dateInput = document.getElementById("date");
+
+    const today = new Date();
+    const localDate = new Date(
+        today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().split("T")[0];
+
+    dateInput.min = localDate;
+
+    reservationForm.addEventListener("submit", event => {
+        event.preventDefault();
+
+        formMessage.style.display = "block";
+
+        reservationForm.reset();
+
+        dateInput.min = localDate;
+
+        setTimeout(() => {
+            formMessage.style.display = "none";
+        }, 6000);
+    });
+</script>
+
+</body>
+</html>
